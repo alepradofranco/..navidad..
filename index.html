@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://i.imgur.com/8yKZ8QF.jpg') no-repeat center center/cover;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        /* Efecto de nieve */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1.2em;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        /* Tarjeta central */
+        .card {
+            background: rgba(0, 0, 0, 0.55);
+            padding: 30px;
+            border-radius: 15px;
+            width: 60%;
+            margin: 120px auto;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            font-size: 3em;
+            text-shadow: 0 0 10px red;
+        }
+
+        p {
+            font-size: 1.3em;
+        }
+
+        /* Botón */
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: red;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.2em;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: gold;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nieve generada con JavaScript -->
+    <script>
+        function crearNieve() {
+            const snow = document.createElement("div");
+            snow.classList.add("snowflake");
+            snow.textContent = "❄";
+            snow.style.left = Math.random() * window.innerWidth + "px";
+            snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            snow.style.opacity = Math.random();
+            document.body.appendChild(snow);
+
+            setTimeout(() => snow.remove(), 5000);
+        }
+
+        setInterval(crearNieve, 150);
+    </script>
+
+    <div class="card">
+        <h1>🎄 ¡Feliz Navidad! 🎅</h1>
+        <p>Que esta Navidad esté llena de alegría, paz y momentos inolvidables.</p>
+        <a class="btn" href="#">Ver más</a>
+    </div>
+
+</body>
+</html>
